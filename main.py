@@ -27,6 +27,10 @@ process.stdout.write(JSON.stringify(cleaned));
 
 
 def main() -> None:
+    # Gate self-check: 1-1000 chars, and the solution's key parts present.
+    assert 1 <= len(PROGRAM) <= 1000 and PROGRAM.strip()
+    for part in ("readFileSync(0", "firstById", "JSON.stringify(cleaned)"):
+        assert part in PROGRAM, part
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(PROGRAM, encoding="utf-8")
